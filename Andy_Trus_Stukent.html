@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/dolph/Downloads/index_5.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy Trus — For Stukent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Andy_Trus_Stukent_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --blue:      #1B5FE8;
+      --blue-dark: #1348C0;
+      --blue-pale: #EEF3FD;
+      --navy:      #0D1B3E;
+      --body:      #374151;
+      --muted:     #6B7280;
+      --rule:      #E5E9F0;
+      --bg:        #FFFFFF;
+      --bg-alt:    #F8F9FC;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+      --max: 980px;
+      --pad: clamp(1.25rem, 5vw, 2.5rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-size: 1rem; line-height: 1.7; color: var(--body); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    a { color: var(--blue); text-decoration: none; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
+      height: 58px; display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .nav-left { display: flex; align-items: center; gap: 0.65rem; }
+    .nav-name { font-family: var(--serif); font-weight: 400; font-size: 1rem; color: var(--navy); }
+    .nav-badge {
+      font-size: 0.63rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--blue);
+      background: var(--blue-pale); padding: 0.2em 0.7em;
+      border-radius: 99px; border: 1px solid rgba(27,95,232,0.18);
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; list-style: none; }
+    .nav-links a { font-size: 0.83rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .nav-links .btn {
+      background: var(--blue); color: #fff !important;
+      padding: 0.38em 1em; border-radius: 6px;
+      font-size: 0.8rem; font-weight: 600; transition: background 0.2s;
+    }
+    .nav-links .btn:hover { background: var(--blue-dark); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    #hero { padding: clamp(3.5rem, 9vw, 6rem) var(--pad) clamp(2.5rem, 5vw, 4rem); }
+    .hero-inner { max-width: var(--max); margin: 0 auto; }
+
+    .hero-hook {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      line-height: 1.12; color: var(--navy);
+      letter-spacing: -0.03em; margin-bottom: 1rem; max-width: 820px;
+    }
+    .hero-hook em { font-style: italic; color: var(--blue); }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.05rem); color: var(--muted);
+      margin-bottom: 2.5rem; max-width: 500px; line-height: 1.6;
+    }
+    .hero-sub strong { color: var(--navy); font-weight: 600; }
+
+    /* Video */
+    .video-shell {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 2px 4px rgba(13,27,62,0.04),
+                  0 24px 64px rgba(13,27,62,0.13),
+                  0 0 0 1px rgba(27,95,232,0.1);
+    }
+    .video-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.85rem 1.2rem;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .video-meta-left { display: flex; align-items: center; gap: 0.55rem; }
+    .video-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .video-title { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.75); letter-spacing: 0.02em; }
+    .video-runtime {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.07); padding: 0.2em 0.6em; border-radius: 4px;
+    }
+    /*
+      ══════════════════════════════════════════════════════
+      REPLACE .video-placeholder WITH YOUR EMBED
+
+      YouTube:
+        <iframe width="100%" allowfullscreen
+          style="aspect-ratio:16/9;display:block;border:none"
+          src="https://www.youtube.com/embed/YOUR_VIDEO_ID">
+        </iframe>
+
+      Loom:
+        <iframe width="100%" allowfullscreen
+          style="aspect-ratio:16/9;display:block;border:none"
+          src="https://www.loom.com/embed/YOUR_VIDEO_ID">
+        </iframe>
+      ══════════════════════════════════════════════════════
+    */
+    .video-placeholder {
+      aspect-ratio: 16/9; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem;
+      background: linear-gradient(140deg, #0D1B3E 0%, #1B3A7A 100%); cursor: pointer;
+    }
+    .play-ring {
+      width: 66px; height: 66px; border-radius: 50%; background: var(--blue);
+      box-shadow: 0 0 0 14px rgba(27,95,232,0.15);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .play-ring:hover { transform: scale(1.07); background: var(--blue-dark); }
+    .play-ring svg { margin-left: 4px; }
+    .video-cue { font-size: 0.78rem; color: rgba(255,255,255,0.38); font-weight: 500; letter-spacing: 0.04em; }
+
+    /* ── STATS (NAVY) ────────────────────────────────────── */
+    #numbers { background: var(--navy); padding: clamp(2.5rem, 6vw, 4rem) var(--pad); }
+    .stats-row {
+      max-width: var(--max); margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .stat {
+      padding: 1.75rem 1rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-value {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+      color: #6B9FFF; line-height: 1; margin-bottom: 0.4rem; letter-spacing: -0.02em;
+    }
+    .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.38); font-weight: 500; line-height: 1.45; }
+
+    /* ── WHAT I BRING ────────────────────────────────────── */
+    #bring { padding: clamp(3rem, 7vw, 5rem) var(--pad); background: var(--bg-alt); }
+    .section-header { max-width: var(--max); margin: 0 auto 2rem; }
+    .section-label { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.45rem; }
+    .section-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.8vw, 1.85rem); color: var(--navy); letter-spacing: -0.02em; line-height: 1.25; }
+
+    .cards {
+      max-width: var(--max); margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      background: var(--bg); border-radius: 12px; padding: 1.6rem;
+      border: 1px solid var(--rule); border-top: 3px solid var(--blue);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .card:hover { box-shadow: 0 8px 28px rgba(13,27,62,0.08); transform: translateY(-2px); }
+    .card-title { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .card-body { font-size: 0.875rem; color: var(--body); line-height: 1.7; }
+    .card-body strong { color: var(--navy); font-weight: 600; }
+
+    /* ── QUESTIONS ───────────────────────────────────────── */
+    #questions { padding: clamp(3rem, 7vw, 5rem) var(--pad); }
+    .q-preamble { max-width: var(--max); margin: 0 auto; }
+    .q-preamble p { font-size: 0.92rem; color: var(--muted); max-width: 540px; margin: 0.5rem 0 2rem; line-height: 1.7; }
+    .q-grid {
+      max-width: var(--max); margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    }
+    .q-card {
+      background: var(--bg-alt); border-radius: 12px; padding: 1.6rem;
+      border: 1px solid var(--rule);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .q-card:hover { box-shadow: 0 8px 28px rgba(13,27,62,0.07); transform: translateY(-2px); }
+    .q-mark { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--blue); line-height: 1; margin-bottom: 0.55rem; opacity: 0.55; }
+    .q-text { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1rem; color: var(--navy); line-height: 1.45; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+    .q-context { font-size: 0.815rem; color: var(--muted); line-height: 1.65; }
+    .q-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.67rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-top: 0.85rem;
+      padding: 0.25em 0.7em; border-radius: 99px;
+    }
+    .q-badge.high { background: #EEFAEE; color: #276327; }
+    .q-badge.mid  { background: #FFFAEE; color: #956700; }
+    .q-badge.low  { background: #FFF3F0; color: #B83C2B; }
+    .q-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer { background: var(--navy); padding: clamp(2.5rem, 6vw, 4rem) var(--pad); text-align: center; }
+    .footer-name { font-family: var(--serif); font-weight: 300; font-size: clamp(1.5rem, 3vw, 2rem); color: #fff; margin-bottom: 0.3rem; letter-spacing: -0.02em; }
+    .footer-sub { font-size: 0.78rem; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.09em; font-weight: 500; margin-bottom: 0.5rem; }
+    .footer-cta { font-size: 1rem; color: rgba(255,255,255,0.52); margin-bottom: 2rem; font-style: italic; font-family: var(--serif); font-weight: 300; }
+    .footer-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+    .f-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.84rem; font-weight: 500; color: rgba(255,255,255,0.62);
+      padding: 0.5em 1.15em; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12); transition: all 0.2s;
+    }
+    .f-link:hover { background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; border-color: rgba(255,255,255,0.25); }
+    .f-link.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .f-link.primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .footer-note { margin-top: 2rem; font-size: 0.68rem; color: rgba(255,255,255,0.16); }
+
+    /* ── Responsive ──────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .nav-links li:not(:last-child) { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .q-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .stat:nth-child(2n) { border-right: none; }
+      .stat:last-child { grid-column: span 2; border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <span class="nav-name">Andy Trus</span>
+        <span class="nav-badge">For Stukent</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="file:///C:/Users/dolph/Downloads/index_5.html#questions">My Thinking</a></li>
+        <li><a href="mailto:trus.productguy@gmail.com">Email</a></li>
+        <li><a href="file:///C:/Users/dolph/Downloads/Andrew_Trus_Resume_Stukent.docx" class="btn" download="">Resume ↓</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <h1 class="hero-hook reveal visible">
+        I've spent 13 years at the companies<br><em>Stukent is trying to beat.</em>
+      </h1>
+      <p class="hero-sub reveal visible" style="transition-delay:0.1s">
+        <strong>Andy Trus</strong> — Higher education product leader.
+        Here's why I'm reaching out, what I've built, and a few questions I'd want to explore.
+      </p>
+      <div class="video-shell reveal visible" style="transition-delay:0.2s">
+        <div class="video-meta">
+          <div class="video-meta-left">
+            <div class="video-dot"></div>
+            <span class="video-title">A personal introduction — why this role, why now</span>
+          </div>
+          <span class="video-runtime">1 min</span>
+        </div>
+        <div class="video-placeholder">
+          <div class="play-ring">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"></path></svg>
+          </div>
+          <span class="video-cue">Video coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS (navy background) -->
+  <section id="numbers">
+    <div class="stats-row reveal">
+      <div class="stat">
+        <div class="stat-value">$100M+</div>
+        <div class="stat-label">Courseware platform revenue managed at WebAssign</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1M+</div>
+        <div class="stat-label">College students on products I owned</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">$2.75M</div>
+        <div class="stat-label">Saved via AI content review tool</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">90 days</div>
+        <div class="stat-label">To ship a Gen AI tutoring POC</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">21%</div>
+        <div class="stat-label">Product line growth for College Statistics over 3 years</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I BRING -->
+  <section id="bring">
+    <div class="section-header reveal">
+      <p class="section-label">What I Bring</p>
+      <h2 class="section-title">Four things that map directly to what you're building</h2>
+    </div>
+    <div class="cards">
+
+      <div class="card reveal" style="transition-delay:0.05s">
+        <h3 class="card-title">Inside your competitors</h3>
+        <p class="card-body">
+          I've worked across <strong>Cengage, McGraw Hill, and Pearson</strong> — the exact publishers
+          Stukent competes against. I know their roadmaps, their blind spots, and why they keep
+          losing ground to companies that move faster. I started my career in UX at Pearson and
+          later held product leadership roles at Cengage and McGraw Hill. Most candidates know
+          EdTech. I know the specific companies you're trying to beat, from the inside.
+        </p>
+      </div>
+
+      <div class="card reveal" style="transition-delay:0.1s">
+        <h3 class="card-title">AI that ships, not demos</h3>
+        <p class="card-body">
+          Saved <strong>$2.75M</strong> with an internal AI content review tool. Shipped a Gen AI
+          tutoring POC in <strong>90 days</strong> that changed how math instructors taught.
+          Built a Rovo agent my PMs use daily to raise the quality of their product writing.
+          I use <strong>Claude, Magic Patterns, and GitHub Copilot</strong> as genuine daily
+          workflows — not talking points.
+        </p>
+      </div>
+
+      <div class="card reveal" style="transition-delay:0.15s">
+        <h3 class="card-title">Built at your scale</h3>
+        <p class="card-body">
+          WebAssign was <strong>175 people</strong> when I joined — product-market fit achieved,
+          but small enough to move. That's the environment where I've done my best work:
+          close enough to the product to actually feel it, with enough momentum to build on.
+          I'm not joining Stukent despite your size. I'm joining <em>because</em> of it.
+        </p>
+      </div>
+
+      <div class="card reveal" style="transition-delay:0.2s">
+        <h3 class="card-title">The platform lens</h3>
+        <p class="card-body">
+          I've always managed <strong>platforms</strong> — the LMS integrations, instructor tools,
+          student experience, and underlying infrastructure that ties everything together. And
+          the domains I've worked in — courseware, assessments, learner engagement, analytics,
+          and AI — map directly to what Stukent is building.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="questions">
+    <div class="q-preamble">
+      <div class="section-header reveal" style="margin-bottom:0">
+        <p class="section-label">My Thinking</p>
+        <h2 class="section-title">Questions I'm wondering about</h2>
+      </div>
+      <p class="reveal" style="transition-delay:0.08s">
+        I don't know your roadmap or what's already in flight. These are questions I'm already sitting with — the kind I'd want to understand deeply before forming strong opinions.
+      </p>
+    </div>
+    <div class="q-grid">
+
+      <div class="q-card reveal" style="transition-delay:0.05s">
+        <div class="q-mark">"</div>
+        <p class="q-text">What would it look like if every Simternship had an AI layer that adapted to each student?</p>
+        <p class="q-context">The Professional Selling Simternship already has AI-driven prospects — that's the proof of concept. The question is what it would mean to build that systematically across all 40+ Simternships: adaptive scenarios, personalised feedback, coaching that responds to where a student actually is.</p>
+        <span class="q-badge high"><span class="q-dot"></span>Clearly directional</span>
+      </div>
+
+      <div class="q-card reveal" style="transition-delay:0.1s">
+        <div class="q-mark">"</div>
+        <p class="q-text">Stukent's moat has two pillars — simulation content that was expensive to build, and annual updates publishers couldn't match. AI is lowering the cost of both. How do you defend those advantages when the barriers that created them start to erode?</p>
+        <p class="q-context">The same forces that could help Stukent move faster are making it cheaper for a well-funded publisher or new entrant to close the gap. Simulation-style experiences that once required significant investment are now more buildable. Continuous AI-driven updates are within reach of anyone. I built a tool that saved $2.75M in content review — so I know the operational upside. But the more important question is what the durable competitive advantage looks like once the cost of entry drops, and whether the product strategy is being built with that in mind.</p>
+        <span class="q-badge high"><span class="q-dot"></span>Clearly directional</span>
+      </div>
+
+      <div class="q-card reveal" style="transition-delay:0.15s">
+        <div class="q-mark">"</div>
+        <p class="q-text">As Stukent expands into high school CTE, how do you build one product vision for two fundamentally different buyers without pulling the platform in two directions?</p>
+        <p class="q-context">The acquisition of BusinessU signals a real strategic bet on the CTE market. But a college professor and a high school CTE teacher have different needs, different procurement cycles, and different definitions of success. I'd want to understand how the product org is thinking about that tension — and whether the platform architecture supports it or strains under it.</p>
+        <span class="q-badge mid"><span class="q-dot"></span>Worth exploring</span>
+      </div>
+
+      <div class="q-card reveal" style="transition-delay:0.2s">
+        <div class="q-mark">"</div>
+        <p class="q-text">The biggest competitor isn't another platform — it's "I'll just keep using what I already have." How much work does it actually take a faculty member to adopt Stukent, and is that bar low enough to win against inertia?</p>
+        <p class="q-context">Faculty aren't looking for reasons to switch — they're looking for reasons not to. Rebuilding a syllabus, learning a new system, reconciling courseware with a Simternship, managing student questions in week one: that work all happens before they see a single benefit. I'd want to understand how genuinely turnkey the first adoption experience is, and whether any hidden setup effort is quietly killing conversions that should have closed.</p>
+        <span class="q-badge mid"><span class="q-dot"></span>Worth exploring</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-name">Andy Trus</p>
+    <p class="footer-sub">VP of Product · Higher Education EdTech</p>
+    <p class="footer-cta">This is a conversation starter. I'd love to talk.</p>
+    <div class="footer-links">
+      <a href="mailto:trus.productguy@gmail.com" class="f-link primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        trus.productguy@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/andy-trus" target="_blank" class="f-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+        LinkedIn
+      </a>
+      <a href="file:///C:/Users/dolph/Downloads/Andrew_Trus_Resume_Stukent.docx" class="f-link" download="">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        Resume
+      </a>
+    </div>
+    <p class="footer-note">Built specifically for Stukent · Andy Trus · 2026</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+
+</body></html>

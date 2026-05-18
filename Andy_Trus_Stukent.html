@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<!-- saved from url=(0045)file:///C:/Users/dolph/Downloads/index_5.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andy Trus — For Stukent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com/">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="./Andy_Trus_Stukent_files/css2" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <script src="https://player.vimeo.com/api/player.js"></script>
   <style>
     :root {
       --blue:      #1B5FE8;
@@ -62,20 +63,27 @@
     .nav-links .btn:hover { background: var(--blue-dark); }
 
     /* ── HERO ────────────────────────────────────────────── */
-    #hero { padding: clamp(3.5rem, 9vw, 6rem) var(--pad) clamp(2.5rem, 5vw, 4rem); }
-    .hero-inner { max-width: var(--max); margin: 0 auto; }
+    #hero { padding: clamp(3rem, 7vw, 5rem) var(--pad); }
+    .hero-inner {
+      max-width: var(--max); margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .hero-text { display: flex; flex-direction: column; justify-content: center; }
 
     .hero-hook {
       font-family: var(--serif); font-weight: 300;
-      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
       line-height: 1.12; color: var(--navy);
-      letter-spacing: -0.03em; margin-bottom: 1rem; max-width: 820px;
+      letter-spacing: -0.03em; margin-bottom: 1rem;
     }
     .hero-hook em { font-style: italic; color: var(--blue); }
 
     .hero-sub {
-      font-size: clamp(0.95rem, 2vw, 1.05rem); color: var(--muted);
-      margin-bottom: 2.5rem; max-width: 500px; line-height: 1.6;
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem); color: var(--muted);
+      max-width: 480px; line-height: 1.6;
     }
     .hero-sub strong { color: var(--navy); font-weight: 600; }
 
@@ -85,6 +93,7 @@
       box-shadow: 0 2px 4px rgba(13,27,62,0.04),
                   0 24px 64px rgba(13,27,62,0.13),
                   0 0 0 1px rgba(27,95,232,0.1);
+      width: 100%;
     }
     .video-meta {
       display: flex; align-items: center; justify-content: space-between;
@@ -100,38 +109,6 @@
       text-transform: uppercase; color: rgba(255,255,255,0.3);
       background: rgba(255,255,255,0.07); padding: 0.2em 0.6em; border-radius: 4px;
     }
-    /*
-      ══════════════════════════════════════════════════════
-      REPLACE .video-placeholder WITH YOUR EMBED
-
-      YouTube:
-        <iframe width="100%" allowfullscreen
-          style="aspect-ratio:16/9;display:block;border:none"
-          src="https://www.youtube.com/embed/YOUR_VIDEO_ID">
-        </iframe>
-
-      Loom:
-        <iframe width="100%" allowfullscreen
-          style="aspect-ratio:16/9;display:block;border:none"
-          src="https://www.loom.com/embed/YOUR_VIDEO_ID">
-        </iframe>
-      ══════════════════════════════════════════════════════
-    */
-    .video-placeholder {
-      aspect-ratio: 16/9; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 1rem;
-      background: linear-gradient(140deg, #0D1B3E 0%, #1B3A7A 100%); cursor: pointer;
-    }
-    .play-ring {
-      width: 66px; height: 66px; border-radius: 50%; background: var(--blue);
-      box-shadow: 0 0 0 14px rgba(27,95,232,0.15);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .play-ring:hover { transform: scale(1.07); background: var(--blue-dark); }
-    .play-ring svg { margin-left: 4px; }
-    .video-cue { font-size: 0.78rem; color: rgba(255,255,255,0.38); font-weight: 500; letter-spacing: 0.04em; }
-
     /* ── STATS (NAVY) ────────────────────────────────────── */
     #numbers { background: var(--navy); padding: clamp(2.5rem, 6vw, 4rem) var(--pad); }
     .stats-row {
@@ -220,6 +197,9 @@
     /* ── Responsive ──────────────────────────────────────── */
     @media (max-width: 680px) {
       .nav-links li:not(:last-child) { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-text { order: 1; }
+      .video-shell { order: 2; max-width: 340px; margin: 0 auto; }
       .cards { grid-template-columns: 1fr; }
       .q-grid { grid-template-columns: 1fr; }
       .stats-row { grid-template-columns: repeat(2, 1fr); }
@@ -239,9 +219,9 @@
         <span class="nav-badge">For Stukent</span>
       </div>
       <ul class="nav-links">
-        <li><a href="file:///C:/Users/dolph/Downloads/index_5.html#questions">My Thinking</a></li>
+        <li><a href="#questions">My Thinking</a></li>
         <li><a href="mailto:trus.productguy@gmail.com">Email</a></li>
-        <li><a href="file:///C:/Users/dolph/Downloads/Andrew_Trus_Resume_Stukent.docx" class="btn" download="">Resume ↓</a></li>
+        <li><a href="Andy_Trus_Resume.pdf" class="btn" download>Resume ↓</a></li>
       </ul>
     </div>
   </nav>
@@ -249,14 +229,16 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-inner">
-      <h1 class="hero-hook reveal visible">
-        I've spent 13 years at the companies<br><em>Stukent is trying to beat.</em>
-      </h1>
-      <p class="hero-sub reveal visible" style="transition-delay:0.1s">
-        <strong>Andy Trus</strong> — Higher education product leader.
-        Here's why I'm reaching out, what I've built, and a few questions I'd want to explore.
-      </p>
-      <div class="video-shell reveal visible" style="transition-delay:0.2s">
+      <div class="hero-text">
+        <h1 class="hero-hook reveal">
+          I've spent 13 years at the companies<br><em>Stukent is trying to beat.</em>
+        </h1>
+        <p class="hero-sub reveal" style="transition-delay:0.1s">
+          <strong>Andy Trus</strong> — Higher education product leader.
+          Here's why I'm reaching out, what I've built, and a few questions I'd want to explore.
+        </p>
+      </div>
+      <div class="video-shell reveal" style="transition-delay:0.2s">
         <div class="video-meta">
           <div class="video-meta-left">
             <div class="video-dot"></div>
@@ -264,11 +246,8 @@
           </div>
           <span class="video-runtime">1 min</span>
         </div>
-        <div class="video-placeholder">
-          <div class="play-ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"></path></svg>
-          </div>
-          <span class="video-cue">Video coming soon</span>
+        <div style="padding:177.78% 0 0 0;position:relative;">
+          <iframe src="https://player.vimeo.com/video/1193360195?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Andy at Stukent"></iframe>
         </div>
       </div>
     </div>
@@ -404,15 +383,15 @@
     <p class="footer-cta">This is a conversation starter. I'd love to talk.</p>
     <div class="footer-links">
       <a href="mailto:trus.productguy@gmail.com" class="f-link primary">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         trus.productguy@gmail.com
       </a>
       <a href="https://linkedin.com/in/andy-trus" target="_blank" class="f-link">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
         LinkedIn
       </a>
-      <a href="file:///C:/Users/dolph/Downloads/Andrew_Trus_Resume_Stukent.docx" class="f-link" download="">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+      <a href="Andy_Trus_Resume.pdf" class="f-link" download>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
         Resume
       </a>
     </div>
@@ -425,6 +404,5 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
-
-
-</body></html>
+</body>
+</html>
